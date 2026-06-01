@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reporte de Artículos Tecnológicos</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- FILTROS Y CONTROLES -->
+  <section class="controls">
+    <div class="controls-inner">
+ 
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="buscador" class="search-input" placeholder="Buscar por nombre, SKU, marca..." />
+      </div>
+ 
+      <div class="filters">
+        <select id="filtro-categoria" class="select-control">
+          <option value="">Todas las categorías</option>
+        </select>
+        <select id="filtro-marca" class="select-control">
+          <option value="">Todas las marcas</option>
+        </select>
+        <select id="filtro-estado" class="select-control">
+          <option value="">Todos los estados</option>
+          <option value="ACTIVO">Activo</option>
+          <option value="INACTIVO">Inactivo</option>
+        </select>
+        <button class="btn-reset" onclick="resetFiltros()">↺ Limpiar</button>
+      </div>
+ 
+    </div>
+  </section>
+ 
+  <!-- TABLA -->
+  <section class="table-section">
+    <div class="table-wrap">
+      <table class="tabla-productos" id="tabla-productos">
+        <thead>
+          <tr>
+            <th class="th-sort" data-col="id" onclick="sortTable('id')">id<span class="sort-arrow"></span></th>
+            <th class="th-sort" data-col="nombre" onclick="sortTable('nombre')">Nombre<span class="sort-arrow"></span></th>
+            <th>SKU</th>
+            <th class="th-sort" data-col="categoria" onclick="sortTable('categoria')">Categoría<span class="sort-arrow"></span></th>
+            <th class="th-sort" data-col="marca" onclick="sortTable('marca')">Marca<span class="sort-arrow"></span></th>
+            <th class="th-sort col-num" data-col="precio" onclick="sortTable('precio')">Precio<span class="sort-arrow"></span></th>
+            <th class="th-sort col-num" data-col="stock" onclick="sortTable('stock')">Stock<span class="sort-arrow"></span></th>
+            <th>Estado</th>
+            <th>Fecha Registro</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-body">
+        </tbody>
+      </table>
+      <div class="no-resultados" id="no-resultados" style="display:none;">
+        <span>◌</span>
+        <p>No se encontraron productos con los filtros seleccionados.</p>
+      </div>
+    </div>
+  </section>
+ 
+  <footer class="footer">
+    <p>tienda_tecnologia · tabla <code>productos</code> · Reporte HTML</p>
+  </footer>
